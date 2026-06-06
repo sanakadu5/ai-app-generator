@@ -1,0 +1,18 @@
+{
+    "sourceFile": "src/lib/templates.ts",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1780657109983,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1780657109983,
+            "name": "Commit-0",
+            "content": "export const sampleTemplates = {\r\n  registration: `{\r\n  \"component\": \"form\",\r\n  \"title\": \"Registration\",\r\n  \"subtitle\": \"Create your account using the fields below.\",\r\n  \"fields\": [\r\n    { \"type\": \"text\", \"label\": \"Name\", \"name\": \"name\", \"placeholder\": \"Your full name\" },\r\n    { \"type\": \"email\", \"label\": \"Email\", \"name\": \"email\", \"placeholder\": \"hello@example.com\" },\r\n    { \"type\": \"password\", \"label\": \"Password\", \"name\": \"password\", \"placeholder\": \"Create a secure password\" },\r\n    { \"type\": \"select\", \"label\": \"Role\", \"name\": \"role\", \"options\": [\"Designer\", \"Developer\", \"Product\"] },\r\n    { \"type\": \"checkbox\", \"label\": \"Subscribe to newsletter\", \"name\": \"subscribe\" }\r\n  ]\r\n}`,\r\n  employeeTable: `{\r\n  \"component\": \"table\",\r\n  \"title\": \"Employee Directory\",\r\n  \"columns\": [\"Name\", \"Title\", \"Department\", \"Location\"],\r\n  \"rows\": [\r\n    [\"Ava Martin\", \"Product Designer\", \"Design\", \"New York\"],\r\n    [\"Leo Carter\", \"Engineering Lead\", \"Engineering\", \"Seattle\"],\r\n    [\"Mia Patel\", \"Marketing Manager\", \"Marketing\", \"Austin\"],\r\n    [\"Noah Brooks\", \"Customer Success\", \"Support\", \"Denver\"]\r\n  ]\r\n}`,\r\n  salesDashboard: `{\r\n  \"component\": \"dashboard\",\r\n  \"title\": \"Sales Overview\",\r\n  \"cards\": [\r\n    { \"label\": \"Users\", \"value\": \"5,212\", \"icon\": \"users\", \"trend\": \"+12%\" },\r\n    { \"label\": \"Revenue\", \"value\": \"$128.4k\", \"icon\": \"dollar\", \"trend\": \"+8%\" },\r\n    { \"label\": \"Orders\", \"value\": \"842\", \"icon\": \"package\", \"trend\": \"+4%\" },\r\n    { \"label\": \"Growth\", \"value\": \"14.2%\", \"icon\": \"bar\", \"trend\": \"+26%\" }\r\n  ],\r\n  \"stats\": [\r\n    { \"title\": \"Conversion Rate\", \"value\": \"6.4%\" },\r\n    { \"title\": \"Active Sessions\", \"value\": \"1238\" }\r\n  ],\r\n  \"status\": \"Stable\"\r\n}`,\r\n};\r\n"
+        }
+    ]
+}

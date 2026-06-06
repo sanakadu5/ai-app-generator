@@ -1,0 +1,18 @@
+{
+    "sourceFile": "src/lib/validator.ts",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1780657109958,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1780657109958,
+            "name": "Commit-0",
+            "content": "'use client';\r\n\r\nimport { z } from 'zod';\r\n\r\nconst fieldSchema = z.object({\r\n  type: z.enum(['text', 'email', 'password', 'number', 'select', 'checkbox']),\r\n  label: z.string().min(1),\r\n  name: z.string().min(1),\r\n  placeholder: z.string().optional(),\r\n  options: z.array(z.string()).optional(),\r\n});\r\n\r\nconst formSchema = z.object({\r\n  component: z.literal('form'),\r\n  title: z.string().min(1),\r\n  subtitle: z.string().optional(),\r\n  fields: z.array(fieldSchema).min(1),\r\n});\r\n\r\nconst tableSchema = z.object({\r\n  component: z.literal('table'),\r\n  title: z.string().min(1),\r\n  columns: z.array(z.string()).min(1),\r\n  rows: z.array(z.array(z.string())).optional(),\r\n});\r\n\r\nconst cardSchema = z.object({\r\n  label: z.string().min(1),\r\n  value: z.string().min(1),\r\n  icon: z.enum(['users', 'dollar', 'package', 'bar']).optional(),\r\n  trend: z.string().optional(),\r\n});\r\n\r\nconst dashboardSchema = z.object({\r\n  component: z.literal('dashboard'),\r\n  title: z.string().min(1),\r\n  cards: z.array(cardSchema).min(1),\r\n  stats: z.array(\r\n    z.object({\r\n      title: z.string().min(1),\r\n      value: z.string().min(1),\r\n    })\r\n  ).optional(),\r\n  status: z.string().optional(),\r\n});\r\n\r\nconst configSchema = z.discriminatedUnion('component', [formSchema, tableSchema, dashboardSchema]);\r\n\r\nexport type Config = z.infer<typeof configSchema>;\r\n\r\nexport function validateJsonConfig(configJson: string) {\r\n  if (!configJson.trim()) {\r\n    return {\r\n      valid: false,\r\n      parseError: false,\r\n      message: 'Configuration cannot be empty.',\r\n      data: null as Config | null,\r\n    };\r\n  }\r\n\r\n  try {\r\n    const json = JSON.parse(configJson);\r\n    const validated = configSchema.safeParse(json);\r\n    if (!validated.success) {\r\n      const message = validated.error.issues\r\n        .map((issue) => {\r\n          const path = issue.path.length ? issue.path.join('.') : 'root';\r\n          return `${path}: ${issue.message}`;\r\n        })\r\n        .join('\\n');\r\n      return {\r\n        valid: false,\r\n        parseError: false,\r\n        message: message || 'Invalid configuration schema.',\r\n        data: null as Config | null,\r\n      };\r\n    }\r\n\r\n    return {\r\n      valid: true,\r\n      parseError: false,\r\n      message: 'Configuration is valid.',\r\n      data: validated.data,\r\n    };\r\n  } catch (error) {\r\n    const message = error instanceof Error ? error.message : 'Unable to parse JSON.';\r\n    return {\r\n      valid: false,\r\n      parseError: true,\r\n      message,\r\n      data: null as Config | null,\r\n    };\r\n  }\r\n}\r\n"
+        }
+    ]
+}
